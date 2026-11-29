@@ -1,6 +1,6 @@
 # DAW Zero — User & Developer Manual
 
-**Version:** 0.5.1  
+**Version:** 0.6.0  
 **Target Hardware:** M5Stack CardputerZero (CM0 / ARM64 Linux, 320 × 170 LCD, 46-key keyboard)  
 **Audio / MIDI Stack:** PipeWire + ALSA PCM (Full-Duplex 48 kHz) + ALSA Sequencer (`SND_SEQ_OPEN_DUPLEX`)  
 **Release History:** See [CHANGELOG.md](CHANGELOG.md)
@@ -14,7 +14,7 @@
 |---|---|
 | `TAB` / `Shift+TAB` | Next / Previous tab |
 | `1` – `6` | Jump directly to tab (`1:TRK`, `2:MIX`, `3:REC`, `4:MID`, `5:AUD`, `6:SES`) |
-| `V` or `Q` / `E` | Switch subtabs on **`TRK`** (`CTRL / TIME / WAVE / CLIP`), **`MIX`** (`1:BOARD / 2:STRIP / 3:FX`), **`MID`** (`1:ROUT / 2:MID1 / 3:MID2`), and **`SES`** (`1:PROJ / 2:MON / 3:EXP`) |
+| `V` or `Q` / `E` | Switch subtabs on **`TRK`** (`CTRL / TIME / WAVE / CLIP`), **`MIX`** (`1:BOARD / 2:STRIP / 3:FX`), **`REC`** (`1:LIVE / 2:LOOP / 3:AUTO`), **`MID`** (`1:ROUT / 2:MID1 / 3:MID2`), and **`SES`** (`1:PROJ / 2:MON / 3:EXP`) |
 | `F` / `X` (or `↑` / `↓`) | Move selection Up / Down (track, row, subtrack `C1–C4`, or channel/Master fader on `MIX → 1:BOARD`) |
 | `Z` / `C` (or `←` / `→`) | Adjust value, zoom-proportional scrub/move/trim (`1` → `1/16` beat), or cycle options |
 | `U` / `I` | **Horizontal Zoom Out / In** on `TIME`, `WAVE`, `CLIP` (`ALL ↔ 32B ↔ 16B ↔ 8B ↔ 4B`), or **Pan** on `MIX → 1:BOARD` |

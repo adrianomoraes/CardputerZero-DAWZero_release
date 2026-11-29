@@ -9,6 +9,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [0.6.0] - 2026-11-28
+
+### Added
+- **3-Subtab `REC` Workflow (`1:LIVE | 2:LOOP | 3:AUTO`)**:
+  - **`2:LOOP` — 10-Loop Song Arrangement (`A`–`J`) with Mandatory Repeat Counts & Selectable Transitions**:
+    - Expanded from 3 to **10 Loop Regions (`Loop A` through `Loop J`)**, each with configurable `Start Bar`, `Length`, and **`Repeats` (`OFF`, `x1..x16`)**, all persisted in `session.txt` (`loop_r0_r..loop_r9_r`).
+    - Selectable **Transition Mode**: **`Next Bar`** (default), **`End of Loop`**, or **`Instant`** (with MIDI All-Notes-Off).
+    - Deterministic auto-advancing arrangement: each enabled loop plays its exact repeat count (`1/2 → 2/2`), automatically advances to the next enabled loop (`A → B → C ... → J`), and wraps cleanly at the end of the full arrangement.
+    - Free navigation: highlight any loop `A..J` + `ENTER` to jump/queue directly, or press global **`N`** from `TRK`, `MIX`, or `REC`.
+  - **`3:AUTO` — Unfolded Final-Timeline Automation Engine & Visual Bar-Rail UI**:
+    - Automation operates on the **unfolded Final Timeline (`song_frame_`) after loops** (so Loop A Rep 1 and Loop A Rep 2 have independent automation!).
+    - Automatic **Initial-State Snapshot** captured when arming **`W:REC`** (or manually at any playhead position via **`SNAP`**), recording all 8 Track Volumes, Pans, Mutes, Solos, Master Volume, active Track & Master FX parameters/bypasses, and BPM so every playback starts in the exact right state.
+    - **Visual Bar-Rail Timeline** (`U`/`I` zoomable): displays amber Loop Segment badges (`A1`, `A2`, `B1`, ...) along the top of the vertical bar rails, stacks color-coded neon automation rectangles (`VOL` teal, `PAN` cyan, `M/S` orange, `FX` magenta, `LP/BPM` amber) inside the exact bars where events occur, and tracks the live white playhead at 30 FPS with a live event readout.
+    - Full **back-and-forth scrubbing (`Z`/`C` or V61 Knob 3)** on the Final Timeline with automatic loop/repeat sync, automation chasing, keyframe recording while stopped, and double-tap `SPACE` / V61 Button 2 rewind sync.
+    - Persists automatically to `<session>/automation.txt` on session save/load, with per-lane filtering and clearing (`ALL`, `VOL`, `PAN`, `M/S`, `FX`, `LP`).
+- **Marquee-Scrolling Help Overlays**:
+  - Any Help overlay title, command, or description that exceeds its column width now smoothly scrolls as a circular marquee (`LV_LABEL_LONG_SCROLL_CIRCULAR`) so no text is ever clipped on `320×170`.
+
+---
+
 ## [0.5.1] - 2026-11-28
 
 ### Added

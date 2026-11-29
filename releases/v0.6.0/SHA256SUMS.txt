@@ -1,0 +1,1 @@
+ab4381b49bb87fd34d325b5eb1cbd23b796d1795aa8e3ed795bcf16754c98c59  daw-zero_0.6.0-m5stack1_arm64.deb
