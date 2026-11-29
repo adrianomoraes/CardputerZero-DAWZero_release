@@ -14,7 +14,7 @@
 |---|---|
 | `TAB` / `Shift+TAB` | Next / Previous tab |
 | `1` – `6` | Jump directly to tab (`1:TRK`, `2:MIX`, `3:REC`, `4:MID`, `5:AUD`, `6:SES`) |
-| `V` or `Q` / `E` | Switch subtabs on **`TRK`** (`CTRL / TIME / WAVE / CLIP`), **`MIX`** (`1:BOARD / 2:STRIP / 3:FX`), **`REC`** (`1:LIVE / 2:LOOP / 3:AUTO`), **`MID`** (`1:ROUT / 2:MID1 / 3:MID2`), and **`SES`** (`1:PROJ / 2:MON / 3:EXP`) |
+| `V` or `Q` / `E` | Switch subtabs on **`TRK`** (`CTRL / TIME / WAVE / CLIP`), **`MIX`** (`1:BOARD / 2:STRIP / 3:FX`), **`REC`** (`1:LIVE / 2:LOOP / 3:SET / 4:AUTO`), **`MID`** (`1:ROUT / 2:MID1 / 3:MID2`), and **`SES`** (`1:PROJ / 2:MON / 3:EXP`) |
 | `F` / `X` (or `↑` / `↓`) | Move selection Up / Down (track, row, subtrack `C1–C4`, or channel/Master fader on `MIX → 1:BOARD`) |
 | `Z` / `C` (or `←` / `→`) | Adjust value, zoom-proportional scrub/move/trim (`1` → `1/16` beat), or cycle options |
 | `U` / `I` | **Horizontal Zoom Out / In** on `TIME`, `WAVE`, `CLIP` (`ALL ↔ 32B ↔ 16B ↔ 8B ↔ 4B`), or **Pan** on `MIX → 1:BOARD` |
@@ -117,12 +117,24 @@ Switch between subtabs anytime on `MIX` using **`V`**, **`Q`/`E`**, or **V61 Kno
   - **Rows 4+:** Real-time parameter controls with visual bars.
   - Press `DELETE` to clear the current FX slot.
 
-### Tab 3: `REC` — Live Input Monitor & Take Control
+### Tab 3: `REC` — 4 Subtabs (`1:LIVE` | `2:LOOP` | `3:SET` | `4:AUTO`)
 
-![REC Tab](docs/images/tab-rec.png)
+| `1:LIVE` — Input & Session BPM | `2:LOOP` — 10-Loop Arrangement | `4:AUTO` — Automation & List |
+|:---:|:---:|:---:|
+| ![REC LIVE](docs/images/tab-rec.png) | ![REC LOOP](docs/images/tab-rec-loop.png) | ![REC AUTO](docs/images/tab-rec-auto.png) |
 
-- Displays **IN L / IN R** live capture VU bars and a 24-bar output scope so you can set input gain on your USB interface before recording.
-- Quick rows to **Start/Stop Rec**, toggle **Metronome**, or **Clear** the selected track's take.
+Switch between subtabs anytime on `REC` using **`V`**, **`Q`/`E`**, or **V61 Knob 4 (`NAV` mode)**:
+- **`1:LIVE` (Live Input Monitor & Session BPM):**
+  - Displays **IN L / IN R** live capture VU bars and a 24-bar output scope so you can set input gain on your USB interface before recording.
+  - **`Session BPM`** row (`Z`/`C` ±1 BPM, `ENTER` +5 BPM, V61 Knob 3 sweeps `40..240 BPM`) — non-destructively adapts Audio speed via **pitch-preserving WSOLA time-stretching**, scales MIDI timing, and keeps automation bar-locked.
+  - Quick rows for **Rec Mode**, **Metronome**, and **Start/Stop Rec**.
+- **`2:LOOP` (10-Loop Song Arrangement `A`–`J`):**
+  - Lists **`Loop A`–`Loop J`** (`Z`/`C` sets repeat count `OFF, x1..x16`, `ENTER` jumps/queues directly) plus **`Loop Enable`**.
+- **`3:SET` (Dedicated Loop Region Settings):**
+  - Syncs automatically to whichever loop was highlighted on `2:LOOP`, with **Row 0 (`Edit Loop`)** letting you switch `A..J` directly without leaving `3:SET`, plus `Start Bar`, `Length`, `Repeats`, `Transition` (`Next Bar` / `End of Loop` / `Instant`), and `Loop Enable`.
+- **`4:AUTO` (Final-Timeline Automation — Bar Rails & Vertical Event List):**
+  - **Bar-Rail View**: Visual stacked neon blocks (`VOL`, `PAN`, `M/S`, `FX`, `LP/BPM`) across the unfolded Final Timeline with `A1/A2/B1` loop segment badges, `W:REC`, `R:ON`, `SNAP`, `L:<lane>`, and `CLR` pills, plus `Z`/`C` & V61 Knob 3 scrubbing.
+  - **Vertical Event List (`EVT LIST`)**: Press **V61 Button 4** or **`L`** to toggle. Shows exact **`Bar.Beat.16th`** timestamps, **Row 0 Event Type Filter** (`ALL/VOL/PAN/M/S/FX/LP/BPM`, also **`T`** hotkey), **Hybrid 4-Zone Knob 2 Scroll** (bottom 25% accel UP, middle 50% exact 1-by-1 `±3`, top 25% accel DOWN), **Value & Timestamp editing** (`ENTER` toggles `VAL ↔ TIME`, or V61 **Btn 1 ON + Knob 3 = Value**, **Btn 1 OFF + Knob 3 = 1/16th Timestamp**, `U`/`I` = ±1 beat), individual delete (**`D`/`DEL`**), and **`Ctrl+Z`/`Ctrl+Y`** Undo & Redo for manual edits.
 
 ### Tab 4: `MID` — 3 Subtabs (`1:ROUT` | `2:MID1` | `3:MID2`)
 

@@ -9,6 +9,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [0.6.1] - 2026-11-29
+
+### Added
+- **4-Subtab `REC` Workflow (`1:LIVE | 2:LOOP | 3:SET | 4:AUTO`)**:
+  - **`1:LIVE` — Direct `Session BPM` Control**: Added a dedicated `Session BPM` row (`Z`/`C` ±1 BPM, `ENTER` +5 BPM, V61 Knob 3 smooth `40..240 BPM` sweep) right on `REC → 1:LIVE`.
+  - **`3:SET` — Dedicated Loop Region Settings Subtab**: Separated loop region configuration (`Edit Loop A..J`, `Start Bar`, `Length`, `Repeats`, `Transition`, `Loop Enable`) into its own subtab synced to the loop highlighted on `2:LOOP`, with Row 0 (`Edit Loop`) allowing direct switching across `A..J` without leaving `3:SET`.
+  - **`4:AUTO` — Secondary Vertical Scrollable Event List Editor (`EVT LIST`)**:
+    - Press **V61 Button 4** (or **`L`** on keyboard) on `REC → 4:AUTO` to toggle between the **Bar-Rail Timeline** and the vertical scrollable **`EVT LIST`** editor.
+    - Displays exact **`Bar.Beat.16th`** timestamps, color-coded category badges (`VOL`, `PAN`, `M/S`, `FX`, `LP`, `BPM`), human-readable values, and a right-edge scrollbar.
+    - **Event Type Filter** (`Row 0: FLT` or **`T`** hotkey): filter by `ALL`, `VOL`, `PAN`, `M/S`, `FX`, or `LP/BPM`.
+    - **Edit BOTH Value & Timestamp**: toggle **`VAL ↔ TIME`** with **`ENTER`** (or hands-free on V61: **Btn 1 ON + Knob 3 = Value**, **Btn 1 OFF + Knob 3 = 1/16th Timestamp**, **`U`/`I`** = ±1 beat), with automatic cursor tracking as moved events re-sort.
+    - **Delete Individually (`D` / `DEL` / `BACKSPACE`)** with full **`Ctrl+Z` / `Ctrl+Y` Undo & Redo** for all manual automation edits (live auto-recorded events do not touch the Undo stack).
+    - **Hybrid 4-Zone V61 Knob 2 Scroll**: Bottom 25% (`0..31`) accelerates UP, Middle 50% (`32..95`) selects 1-by-1 (`-3..0..+3`) with zero-jump handoff, Top 25% (`96..127`) accelerates DOWN.
+    - **Double-Tap Play/Pause** rewinds to `Bar 1.1` and jumps the Event List cursor to the top.
+- **Non-Destructive Pitch-Preserving WSOLA BPM Time-Stretch (Audio + MIDI + Automation)**:
+  - Audio clips (`AudioClip::recorded_bpm`) and MIDI clips (`MidiClip::recorded_bpm`) persist their original recording tempo in `session.txt`.
+  - Changing Session BPM automatically adapts MIDI timing and time-stretches all Audio clips in real time (and in `SES → 3:EXP` offline exports) using a zero-allocation **phase-aligned WSOLA (Waveform Similarity Overlap-Add)** engine (`±512`-sample search window, 0.00–0.39 cents pitch accuracy, bit-exact bypass at `1.0x`), while keeping all automation events bar-locked.
+
+### Fixed
+- **Automation Read BPM Snap-Back**: Manual BPM changes when `W:REC` is OFF now update the initial `INIT` (`frame == 0`) BPM snapshot (when no mid-song BPM automation exists) so loop wraps never snap BPM back.
+- **Automation Scrubbing Rail Stability**: `set_bpm()` now always rescales `auto_events_` timestamps (including when chased during scrubbing), preventing bar-rail blocks from shifting across bars.
+- **`4:AUTO` Playhead Shake & Stall**: Unified playhead `x` coordinates across `render_tab_rec()`, `render_tab_trk()`, and `update_live_telemetry()`, wrapped `song_frame_` inside `[0, arrangement_length_frames())` when Loop is ON, expanded linear `arrangement_total_bars()` dynamically when Loop is OFF, and synced the top-right `Bar.Beat` clock to the Final Timeline on `4:AUTO`.
+- **Stable Event Ordering**: Replaced unstable `std::sort` on `auto_events_` with deterministic `std::stable_sort` (`frame → target → track → slot → param`) so `1.1.1` events never reshuffle during edits.
+- **Deploy Build Stability**: Switched `deploy_cardputerzero.sh` remote compile to `scons -j1` to avoid RAM swapping on 414 MB CM0 devices.
+
+---
+
 ## [0.6.0] - 2026-11-28
 
 ### Added
