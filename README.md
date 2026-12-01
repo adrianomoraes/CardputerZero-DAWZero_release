@@ -8,7 +8,7 @@
 
 *Created by **Adriano Dias Moraes***
 
-[![Latest Release](https://img.shields.io/badge/Release-v0.6.1-00E5B0?style=for-the-badge)](releases/v0.6.1/daw-zero_0.6.1-m5stack1_arm64.deb)
+[![Latest Release](https://img.shields.io/badge/Release-v0.6.2-00E5B0?style=for-the-badge)](releases/v0.6.2/daw-zero_0.6.2-m5stack1_arm64.deb)
 [![Platform](https://img.shields.io/badge/Platform-M5Stack%20CardputerZero%20(ARM64)-FF8C00?style=for-the-badge)](#installation)
 [![Manual](https://img.shields.io/badge/User%20Manual-MANUAL.md-00D4FF?style=for-the-badge)](MANUAL.md)
 [![Changelog](https://img.shields.io/badge/Changelog-CHANGELOG.md-FFB020?style=for-the-badge)](CHANGELOG.md)
@@ -47,6 +47,7 @@ Record external instruments over USB audio interfaces (e.g., M-Audio M-Track Duo
 
 | Version | Release Date | Package (ARM64 Debian) | Checksum | Notes |
 |---|---|---|---|---|
+| **`v0.6.2`** | 2026-12-01 | [`daw-zero_0.6.2-m5stack1_arm64.deb`](releases/v0.6.2/daw-zero_0.6.2-m5stack1_arm64.deb) | [`SHA256SUMS.txt`](releases/v0.6.2/SHA256SUMS.txt) | **Native `106Zero` (`106`) Hosted Digital Instrument Support** alongside `PianoZero` (`PNO`) and `DXZero` (`DXZ`) on both `MID 1` and `MID 2`, with PipeWire `INST BUS` routing, real-time bi-directional controls, audio bounce, and session save/restore — see [CHANGELOG.md](CHANGELOG.md) |
 | **`v0.6.1`** | 2026-11-29 | [`daw-zero_0.6.1-m5stack1_arm64.deb`](releases/v0.6.1/daw-zero_0.6.1-m5stack1_arm64.deb) | [`SHA256SUMS.txt`](releases/v0.6.1/SHA256SUMS.txt) | **4-subtab `REC` (`1:LIVE / 2:LOOP / 3:SET / 4:AUTO`)**, **Non-Destructive Pitch-Preserving WSOLA BPM Time-Stretch (Audio + MIDI + bar-locked Automation)**, **direct `Session BPM` row on `REC → 1:LIVE`**, **dedicated `3:SET` loop region settings subtab**, and **`4:AUTO` Secondary Vertical Scrollable `EVT LIST` Editor** (exact `Bar.Beat.16th` timestamps, Event Type Filter, Value & 1/16th Timestamp editing with cursor tracking, individual delete with `Ctrl+Z`/`Ctrl+Y` Undo/Redo, Hybrid 4-Zone V61 Knob 2 scroll, and double-tap Play/Pause rewind) — see [CHANGELOG.md](CHANGELOG.md) |
 | **`v0.6.0`** | 2026-11-28 | [`daw-zero_0.6.0-m5stack1_arm64.deb`](releases/v0.6.0/daw-zero_0.6.0-m5stack1_arm64.deb) | [`SHA256SUMS.txt`](releases/v0.6.0/SHA256SUMS.txt) | **3-subtab `REC` (`1:LIVE / 2:LOOP / 3:AUTO`)**, **10-Loop Song Arrangement (`A–J`) with mandatory repeat counts (`OFF`, `x1..x16`) & selectable transitions (`Next Bar` / `End of Loop` / `Instant`)**, **Unfolded Final-Timeline Automation Engine (`automation.txt`) with automatic Initial-State Snapshot, Visual Bar-Rail UI, `A1/A2/B1` segment badges, back-and-forth scrubbing (`Z/C` & V61 Knob 3), and keyframe recording while stopped**, plus **Marquee-Scrolling Help Overlays** — see [CHANGELOG.md](CHANGELOG.md) |
 | **`v0.5.1`** | 2026-11-28 | [`daw-zero_0.5.1-m5stack1_arm64.deb`](releases/v0.5.1/daw-zero_0.5.1-m5stack1_arm64.deb) | [`SHA256SUMS.txt`](releases/v0.5.1/SHA256SUMS.txt) | **6 new built-in stereo DSP FX (10 total: Reverb, Chorus, Phaser, Compressor, 3-Band EQ, Bitcrush) + `(Empty)` FX clear**, **`B` Quick MIDI Render Overlay** (All or single `C1–C4` → `AUD 1–6` subtrack or `Master FX / Master Dry`), **`None (OFF)` / `Master (FX)` / `Master (Dry)` Bounce targets**, **centered playhead + view scrub (`VIEW` tool)**, **`G` magnetic object/grid `SNAP` toggle**, **double-click `S`/`M` on `MIX → 1:BOARD`**, **relative V61 vertical faders with end-stop glide**, and **highlighted-channel live MIDI keyboard routing** — see [CHANGELOG.md](CHANGELOG.md) |
@@ -65,20 +66,20 @@ No compiler or build tools required. Install the prebuilt ARM64 `.deb` package d
 ### Option 1: Install Directly on CardputerZero
 Download the `.deb` package to your CardputerZero and run:
 ```bash
-sudo apt install -y ./daw-zero_0.6.1-m5stack1_arm64.deb
+sudo apt install -y ./daw-zero_0.6.2-m5stack1_arm64.deb
 ```
 
 ### Option 2: Install Remotely Over SSH (from macOS / Linux / Windows)
 ```bash
-scp releases/v0.6.1/daw-zero_0.6.1-m5stack1_arm64.deb <user>@<cardputer-ip>:/tmp/
-ssh <user>@<cardputer-ip> "sudo apt install -y /tmp/daw-zero_0.6.1-m5stack1_arm64.deb"
+scp releases/v0.6.2/daw-zero_0.6.2-m5stack1_arm64.deb <user>@<cardputer-ip>:/tmp/
+ssh <user>@<cardputer-ip> "sudo apt install -y /tmp/daw-zero_0.6.2-m5stack1_arm64.deb"
 ```
 
 After installation, **DAW Zero** appears automatically in the CardputerZero **`APPLaunch`** launcher with its neon icon.
 
 ### Verify Package Integrity (Optional)
 ```bash
-cd releases/v0.6.1
+cd releases/v0.6.2
 sha256sum -c SHA256SUMS.txt
 ```
 

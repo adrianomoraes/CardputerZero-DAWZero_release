@@ -9,6 +9,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [0.6.2] - 2026-12-01
+
+### Added
+- **Native `106Zero` Hosted Digital Instrument Support**:
+  - Added **`106Zero`** (`106`) alongside `PianoZero` (`PNO`) and `DXZero` (`DXZ`) as a selectable hosted instrument on both **`MID 1`** and **`MID 2`** tracks (`MID → M1/M2`).
+  - Full automatic PipeWire **`INST BUS`** stereo audio routing, strict per-track ALSA MIDI binding, real-time bi-directional hosted controls (`Bank`, `Patch`, `VCF Cutoff`, `VCF Reso`, `VCF Env Mod`, `Env Release`, `BBD Chorus`, `Shimmer Reverb`, `Arpeggiator`), audio bounce, and session save/restore.
+
+---
+
 ## [0.6.1] - 2026-11-29
 
 ### Added
