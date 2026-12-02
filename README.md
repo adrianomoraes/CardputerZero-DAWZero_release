@@ -21,7 +21,7 @@
 
 **CardputerZero DAW Zero** turns the pocket-sized **M5Stack CardputerZero** (`320×170` IPS display, 46-key matrix keyboard, ARM64 Linux) into a real-time **8-track Audio & MIDI Pocket DAW** (6 Audio + 2 MIDI tracks, 4 stacked subtracks `C1–C4` each) built on LVGL 9.5 Neon UI.
 
-Record external instruments over USB audio interfaces (e.g., M-Audio M-Track Duo / `PCM2900C`) or the built-in `ES8389` codec, host **PianoZero** and **DXZero** headlessly over a virtual PipeWire `INST BUS` with live parameter control inside `MID → 2:INST`, edit clips with 16-step `Ctrl+Z`/`Ctrl+Y` Undo & Redo, stack modular `.so` DSP effects, and export Ardour-compatible WAV/MIDI stems and stereo mixdowns.
+Record external instruments over USB audio interfaces (e.g., M-Audio M-Track Duo / `PCM2900C`) or the built-in `ES8389` codec, host [**PianoZero**](https://github.com/adrianomoraes/CardputerZero-PianoZero_release), [**DXZero**](https://github.com/adrianomoraes/CardputerZero-DXZero_release) and [**106Zero**](https://github.com/adrianomoraes/CardputerZero-106Zero_release) headlessly over a virtual PipeWire `INST BUS` with live parameter control inside `MID → 2:INST`, edit clips with 16-step `Ctrl+Z`/`Ctrl+Y` Undo & Redo, stack modular `.so` DSP effects, and export Ardour-compatible WAV/MIDI stems and stereo mixdowns.
 
 <div align="center">
 
