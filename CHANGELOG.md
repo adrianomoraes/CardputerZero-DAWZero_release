@@ -9,6 +9,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [0.6.4] - 2026-12-05
+
+### Added
+- **2-Subtab `AUD` (`1:DEV | 2:ROUT`) — 6-Channel Audio Input Routing Matrix**:
+  - Added **`AUD → 2:ROUT`** (`V` / `Q` / `E` or V61 Knob 4) showing all 6 audio channels (`AUD 1`–`AUD 6`) side-by-side with armed dot, **`MONO` / `ST`** channel mode badge, assigned sound card input (`IN 1 (L)`, `IN 2 (R)`, `IN 1+2 SUM`, `IN 1+2 ST`, `INST BUS`, `OFF`), and live **`MON`** status.
+  - Mode-aware input cycling (`Z`/`C` or V61 Knob 3), instant **`MONO ↔ ST`** toggle (`ENTER` or V61 Button 4), and live input monitor toggle (`M`).
+- **Per-Track `MONO / STEREO` Channel Mode (`TrackState::mono`)**:
+  - Mono tracks sum L+R (`0.5 * (L + R)`) to center before Track FX & Pan during live monitoring, recording, playback, and offline `SES → 3:EXP` exports; Stereo tracks preserve independent L/R stereo imaging.
+  - Added **`In12Sum` (`IN 1+2 SUM`)** mono-sum hardware input mode, synced **`Ch Mode`** row in **`MIX → 2:STRIP`**, **`A1m` / `A1s`** badges on **`MIX → 1:BOARD`**, and `t<i>_mono` persistence in `session.txt`.
+- **`Empty (Reset)` vs `Keep Setup` New Session Selector (`SES → 1:PROJ`)**:
+  - Row 5 (`New Session`) now lets you choose **`< Empty (Reset) >`** (resets tracks, FX, BPM, loops, automation, and stops hosted instruments) or **`< Keep Setup >`** (keeps current mixer/FX/instruments as a template).
+- **`106Zero` Live Knob Passthrough & Bi-Directional Patch Sync**:
+  - On **`MIX → 1:BOARD`**, when V61 **Button 1 is OFF** and a **`106Zero`** MIDI channel (`M1`/`M2`) is highlighted, **Knobs 1–4 (`CC 20..23`)** pass straight through to `106Zero` (and record into the MIDI clip when armed & recording).
+  - Periodic `GET` sync on `DAWZERO_CTRL_SOCK` automatically updates DAW Zero's Patch & parameter fields when changed inside `106Zero`/`DXZero`/`PianoZero` and debounced auto-saves to `session.txt`.
+
+---
+
+## [0.6.3] - 2026-12-05
+
+### Fixed
+- **USB 1.1 Full-Duplex Capture Startup (`PCM2900C` / M-Track Duo on `dwc2`)**: `AudioEngine` now opens and starts stereo ALSA capture (`pcm_in`, 4-period buffer) **80 ms before** opening playback (`pcm_out`), preventing the Raspberry Pi `dwc2` USB controller from stalling stereo input capture.
+- **Logarithmic dBFS VU Meters & Proper Ballistics**: Switched input, track, and master VU peak decay to a sample-rate-independent **180 ms** release (`exp(-frames / (0.18 * sr))`) and mapped all VU bars to a standard **-48 dBFS to 0 dBFS** logarithmic scale.
+
+---
+
 ## [0.6.2] - 2026-12-01
 
 ### Added

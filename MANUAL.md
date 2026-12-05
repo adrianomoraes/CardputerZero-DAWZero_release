@@ -159,16 +159,20 @@ Switch between subtabs anytime on `MID` using **`V`**, **`Q`/`E`**, or **V61 Kno
     - **`DXZero` exports:** `Bank`, `Instrument` (Patch), `Seq Track`, `Seq Pattern`, `Seq Play`, `Seq Rewind`, `Sync DAW BPM`, `FX Wet Mix`, and `Filter Cutoff`.
     - **`PianoZero` exports:** `Sound Bank`, `Touch Curve`, `Reverb FX`, `Reverb Send`, `Tone Tilt` EQ, `Pedal/Mech`, and `Pedal Level`.
 
-### Tab 5: `AUD` — Audio Interface & Latency Settings
+### Tab 5: `AUD` — 2 Subtabs (`1:DEV` | `2:ROUT`)
 
 ![AUD Tab](docs/images/tab-aud.png)
 
-- **`Input Dev`:** Select capture device (`[DEF] Auto (PipeWire)`, `[USB] USB Audio (PCM2900C)`, `[INT] Built-in (ES8389)`, or direct ALSA `[HW-*]`).
-- **`Output Dev`:** Select playback device.
-- **`Buffer Size`:** `128`, `256`, or `512` frames (`256` frames ≈ 5.3 ms per buffer is a great default for glitch-free duplex recording).
-- **`Sys Volume`:** Adjusts PipeWire hardware sink volume.
-- **`Rescan USB`:** Press `ENTER` after plugging in a USB audio interface.
-- Bottom bar shows live **DSP CPU %** and **XRUN** counter.
+Switch between subtabs with **`V`**, **`Q`/`E`**, or **V61 Knob 4**:
+- **`1:DEV` (Audio Interface & Latency Settings):**
+  - **`In Dev` / `Out Dev`:** Select capture & playback devices (`[DEF] Auto (PipeWire)`, `[USB] USB Audio (PCM2900C)`, `[INT] Built-in (ES8389)`, or direct ALSA `[HW-*]`).
+  - **`Buffer Size`:** `128`, `256`, or `512` frames (`256` frames ≈ 5.3 ms per buffer).
+  - **`Sys Volume`:** Adjusts PipeWire hardware sink volume.
+  - **`Rescan USB`:** Press `ENTER` after plugging in a USB audio interface.
+- **`2:ROUT` (6-Channel Audio Input Routing & Mono/Stereo Matrix):**
+  - Displays all 6 audio channels (`AUD 1`–`AUD 6`) at once with their **`MONO` / `ST`** badge, assigned input, and live **`MON`** status.
+  - **`F`/`X` (V61 Knob 2)**: pick channel `AUD 1`–`AUD 6`; **`Z`/`C` (V61 Knob 3)**: cycle mode-aware input (`MONO`: `OFF / IN 1 (L) / IN 2 (R) / IN 1+2 SUM / INST BUS`; `ST`: `OFF / IN 1+2 ST / INST BUS`); **`ENTER` (V61 Button 4)**: toggle **`MONO ↔ ST`**; **`M`**: toggle live input monitor.
+  - Also synced with **`MIX → 2:STRIP`** (`Ch Mode`) and shown as **`A1m` / `A1s`** badges on **`MIX → 1:BOARD`**.
 
 ### Tab 6: `SES` — 3 Subtabs (`1:PROJ` | `2:MON` | `3:EXP`)
 
@@ -180,7 +184,7 @@ Switch between subtabs with **`V`**, **`Q`/`E`**, or **V61 Knob 4 (`CC 23`)**:
 - **`1:PROJ` (Project, Loop Mode & Full State Persistence):**
   - Displays the active session directory (`~/DAWZero-Sessions/<SessionName>/`), live file summary (`WAV` / `MID` counts, active track counts, total session MB, free microSD GB).
   - **Full Auto-Save & Auto-Restore:** Sessions auto-save on session switch, instrument launch, recording stop, and clean exit (`Hold ESC`), persisting all WAV/MIDI clips, per-subtrack Mute/Solo, Track & Master FX chains, Loop Mode & regions, MIDI Quantize, and running hosted instruments (`MID 1` / `MID 2`) + patches.
-  - Actions: **`Load Session`**, **`Loop Mode`** (`Regions (A/B/C)` vs `Per-Track Poly`), **`Rename`**, **`Save Session`**, **`Export Audio`** (jumps to `3:EXP`), **`New Session`**, and **`Rescan .so FX`**.
+  - Actions: **`Load Session`**, **`Loop Mode`** (`Regions (A/B/C)` vs `Per-Track Poly`), **`Rename`**, **`Save Session`**, **`Export Audio`** (jumps to `3:EXP`), **`New Session`** (`Z`/`C` picks **`Empty (Reset)`** vs **`Keep Setup`** template, `ENTER` creates), and **`Rescan .so FX`**.
 - **`2:MON` (Real-Time Audio & Hardware Health Monitor):**
   - **DSP CPU Load %**, **Cracks/Drop (`XRUN` / `BUS-UR`)** (`ENTER` resets), **RAM Usage**, **`INST BUS` Buffer** (showing both hosted slots e.g. `DXZ+DXZ`), and **Hardware Telemetry** (CPU temp, clock, latency, free disk).
 - **`3:EXP` (Configurable Audio Export & Mixdown):**
